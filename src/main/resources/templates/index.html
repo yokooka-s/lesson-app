@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>音楽教室申込サイト</title>
+<!--	    <link rel="stylesheet" th:href="@{/css/keijiban.css}">-->
+</head>
+<body>
+	<header>
+		<h1><a th:href="@{/}"> 音楽教室申込サイト</a></h1>
+	</header>
+	<main>
+		<h2>教室紹介</h2>
+		<p>
+			音楽教室の紹介文。
+		</p>
+		
+		<h2>コース・料金</h2>
+		<table>
+		  <tr>
+		    <th>コース</th>
+		    <th>料金</th>
+		  </tr>
+		  <tr>
+		    <td>ピアノ</td>
+		    <td>5000円</td>
+		  </tr>
+		  <tr>
+		    <td>ギター</td>
+		    <td>5000円</td>
+		  </tr>
+		  <tr>
+		    <td>ボイストレーニング</td>
+		    <td>8000円</td>
+		  </tr>
+		  <tr>
+		    <td>ドラム</td>
+		    <td>8000円</td>
+		  </tr>
+		  <tr>
+		    <td>バイオリン</td>
+		    <td>10000円</td>
+		  </tr>
+		</table>
+
+		
+		<h2>講師の紹介</h2>
+		<ul>
+			<li>佐藤</li>
+			<li>中村</li>
+			<li>吉田</li>
+		</ul>
+	
+		<h2>体験レッスンのお申込み</h2>
+		<p>まずは体験レッスンにお申し込みください。</p>
+		<a th:href="@{/schedule}">空き状況を確認する</a>	
+	
+	</main>
+
+	<footer>
+		<p>音楽教室のサイト制作練習</p>
+	</footer>
+</div>
+</body>
+</html>
