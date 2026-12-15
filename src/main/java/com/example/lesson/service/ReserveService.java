@@ -1,19 +1,26 @@
 package com.example.lesson.service;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.example.lesson.dto.ReserveDto;
+import com.example.lesson.entity.App;
 import com.example.lesson.entity.Lesson;
+import com.example.lesson.form.ReserveForm;
+import com.example.lesson.repository.AppRepository;
 import com.example.lesson.repository.LessonRepository;
 
 @Service
 public class ReserveService {
 	
 		private final LessonRepository lessonRepository;
+		private final AppRepository appRepository;
 
 	public ReserveService(
-			LessonRepository lessonRepository) {		
+			LessonRepository lessonRepository,
+			AppRepository appRepository) {		
 		this.lessonRepository=lessonRepository;
+		this.appRepository=appRepository;
 	}
 	
 	public ReserveDto getReserveSlot(Long slotId){
@@ -33,6 +40,29 @@ public class ReserveService {
 				);
 	}
 	
+	//登録処理
+	@Transactional
+	public Long registerApplication(ReserveForm reserveForm) {
+		Long slotId = reserveForm.getSlotId().longValue();
+		
+		if(appRepository.existsBySlotId(slotId)) {
+			return null;
+		}
+		App app = new App();
+		
+		app.setSlotId(slotId);
+		app.setName(reserveForm.getName());
+		app.setEmail(reserveForm.getEmail());
+		app.setNote(reserveForm.getNote());
+		
+		App savedApp =appRepository.save(app);
+		
+		return savedApp.getId();
+	}
+	
+	public App getApplication(Long applicationId) {
+		return appRepository.findById(applicationId).orElseGet(null);
+	}
 	
 	
 }

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>音楽教室申込サイト</title>
+<!--	    <link rel="stylesheet" th:href="@{/css/keijiban.css}">-->
+</head>
+<body>
+	<header>
+		<h1><a th:href="@{/}"> 音楽教室申込サイト</a></h1>
+	</header>
+	<main>
+		<h1>申込情報確認</h1>
+		<section>
+			<h2>選択したレッスン枠</h2>
+			<div class="slot-info">
+				<p>
+					日付:
+					<span th:text="${#temporals.format(slot.date,'yyyy/MM/dd')}"></span>
+				</p>
+				<p>
+					時間:
+					<span th:text="${#temporals.format(slot.time,'HH:mm')}"></span>
+				</p>
+				<p>
+					講師:
+					<span th:text="${slot.teacher}"></span>
+				</p>
+				<p>
+					コース:
+					<span th:text="${slot.course}"></span>
+				</p>
+			</div>
+		</section>
+		<h2>申込情報</h2>
+		<p>名前:
+			<span th:text="${reserveForm.name}"></span>
+		</p>
+		<p>メールアドレス:
+			<span th:text="${reserveForm.email}"></span>
+		</p>
+		<p>備考:
+			<span th:text="${reserveForm.note}"></span>
+		</p>
+		<form th:action="@{/reserve/back}" method="post" th:object="${reserveForm}">
+			<input type="hidden" th:field="*{slotId}">
+			<input type="hidden" th:field="*{name}">
+			<input type="hidden" th:field="*{email}">
+			<input type="hidden" th:field="*{note}">
+			<button type="submit">入力画面に戻る</button>
+		</form>
+		<form th:action="@{/complete}" method="post" th:object="${reserveForm}">
+			<input type="hidden" th:field="*{slotId}">
+			<input type="hidden" th:field="*{name}">
+			<input type="hidden" th:field="*{email}">
+			<input type="hidden" th:field="*{note}">
+			<button type="submit">申し込みを確定する</button>
+			<p th:if="${errorMessage !=null}" th:text="${errorMessage}" class="error"></p>
+		</form>
+	</main>
+	
+		<footer>
+		<p>音楽教室のサイト制作練習</p>
+	</footer>
+
+
+</body>
+</html>
