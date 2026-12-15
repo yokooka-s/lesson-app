@@ -1,5 +1,8 @@
 package com.example.lesson.entity;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -16,13 +19,16 @@ public class lesson {
 	private long id;
 	
 	@Column(nullable = false)
-	private String date;
+	private LocalDate date;
 	
 	@Column(nullable = false)
-	private String time;
+	private LocalTime time;
 	
 	@Column(nullable = false, length = 50)
 	private String teacher;
+
+	@Column(nullable = false, length = 50)
+	private String course;
 	
 	public lesson() {}
 
@@ -33,19 +39,19 @@ public class lesson {
         return id;
     }
    
-    public String getDate() {
+    public LocalDate getDate() {
         return date;
     }
 
-    public void setDate(String date) {
+    public void setDate(LocalDate date) {
         this.date = date;
     }
 
-    public String getTime() {
+    public LocalTime getTime() {
         return time;
     }
 
-    public void setTime(String time) {
+    public void setTime(LocalTime time) {
         this.time = time;
     }
 
@@ -55,6 +61,14 @@ public class lesson {
 
     public void setTeacher(String teacher) {
         this.teacher = teacher;
+    }
+    
+    public String getCourse() {
+        return course;
+    }
+
+    public void setCourse(String course) {
+        this.course = course;
     }
 
 }

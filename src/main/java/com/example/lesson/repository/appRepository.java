@@ -8,7 +8,8 @@ import com.example.lesson.entity.app;
 
 public interface appRepository extends JpaRepository<app, Long>{
 
-	List<app> findAllByOrderByCreatedAtDesc();
+	List<app> findBySlotIdIn(
+			List<Long> slotId);
 	
 }
 	

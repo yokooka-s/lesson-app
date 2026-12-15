@@ -11,8 +11,4 @@ public class appController {
         return "index"; // src/main/resources/templates/index.html を表示
     }
     
-    @GetMapping("/schedule")
-    public String schedule() {
-        return "schedule";
-    }
 }

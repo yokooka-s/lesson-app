@@ -19,16 +19,13 @@ public class app {
 	private long id;
 	
 	@Column(nullable = false)
-	private long slot_id;
+	private long slotId;
 	
 	@Column(nullable = false, length = 50)
 	private String name;
 	
 	@Column(nullable = false, length = 100)
 	private String email;
-	
-	@Column(nullable = false, length = 50)
-	private String course;
 	
 	@Column(length = 1000)
 	private String note;
@@ -49,11 +46,11 @@ public class app {
     }
     
     public Long getSlotId() {
-        return slot_id;
+        return slotId;
     }
     
     public void setSlotId(Long slot_id) {
-    	this.slot_id = slot_id;
+    	this.slotId = slot_id;
     }
 
     public String getName() {
@@ -70,14 +67,6 @@ public class app {
 
     public void setEmail(String email) {
         this.email = email;
-    }
-
-    public String getCourse() {
-        return course;
-    }
-
-    public void setCourse(String course) {
-        this.course = course;
     }
 
     public String getNote() {
