@@ -10,16 +10,16 @@ public class ReserveForm {
 	@NotNull
 	private Long slotId;
 	
-	@NotBlank
-	@Size(max=20)
+	@NotBlank(message="名前を入力してください")
+	@Size(max=20, message="名前は20文字以内で入力してください")
 	private String name;
 	
-	@NotBlank
-	@Email
-	@Size(max=100)
+	@NotBlank(message="メールアドレスを入力してください")
+	@Email(message="正しいメールアドレスを入力してください")
+	@Size(max=100, message="メールアドレスは100文字以内で入力してください")
 	private String email;
 	
-	@Size(max=500)
+	@Size(max=500, message="備考は500文字以内で入力してください")
 	private String note;
 	
     public Long getSlotId() {

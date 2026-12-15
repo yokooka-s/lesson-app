@@ -39,16 +39,19 @@
 					名前<span class="required">(必須)</span>
 				</label>
 				<input type="text" id="name" th:field="*{name}" maxlength="20" required>
+				<p th:if="${#fields.hasErrors('name')}" th:errors="*{name}" class="error"></p>
 			</div>
 			<div class="form-group">
 				<label for="email">
 					メールアドレス<span class="required">(必須)</span>
 				</label>
 				<input type="email" id="email" th:field="*{email}" maxlength="100" required>
+				<p th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error"></p>
 			</div>
 			<div class="form-group">
 				<label for="note">備考</label>
 				<textarea id="note" th:field="*{note}" maxlength="500"></textarea>
+				<p th:if="${#fields.hasErrors('note')}" th:errors="*{note}" class="error"></p>
 			</div>
 			
 			<div class="buttons">
