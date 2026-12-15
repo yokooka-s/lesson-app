@@ -5,11 +5,11 @@ import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.example.lesson.entity.lesson;
+import com.example.lesson.entity.Lesson;
 
-public interface lessonRepository extends JpaRepository<lesson, Long>{
+public interface LessonRepository extends JpaRepository<Lesson, Long>{
 
-	List<lesson> findByDateGreaterThanEqualOrderByDateAscTimeAsc(
+	List<Lesson> findByDateGreaterThanEqualOrderByDateAscTimeAsc(
 			LocalDate date);
 	
 }

@@ -4,12 +4,14 @@ import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.example.lesson.entity.app;
+import com.example.lesson.entity.App;
 
-public interface appRepository extends JpaRepository<app, Long>{
+public interface AppRepository extends JpaRepository<App, Long>{
 
-	List<app> findBySlotIdIn(
+	List<App> findBySlotIdIn(
 			List<Long> slotId);
+	
+	boolean existsBySlotId(Long slotId);
 	
 }
 	

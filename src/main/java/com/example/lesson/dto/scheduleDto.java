@@ -3,7 +3,7 @@ package com.example.lesson.dto;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-public class scheduleDto {
+public class ScheduleDto {
 	
 		private Long id;
 		private LocalDate date;
@@ -12,7 +12,7 @@ public class scheduleDto {
 		private String course;
 		private boolean full;
 		
-		public scheduleDto(
+		public ScheduleDto(
 				Long id,
 				LocalDate date,
 				LocalTime time,

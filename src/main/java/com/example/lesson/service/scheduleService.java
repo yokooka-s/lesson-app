@@ -7,29 +7,29 @@ import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 
-import com.example.lesson.dto.scheduleDto;
-import com.example.lesson.entity.app;
-import com.example.lesson.entity.lesson;
-import com.example.lesson.repository.appRepository;
-import com.example.lesson.repository.lessonRepository;
+import com.example.lesson.dto.ScheduleDto;
+import com.example.lesson.entity.App;
+import com.example.lesson.entity.Lesson;
+import com.example.lesson.repository.AppRepository;
+import com.example.lesson.repository.LessonRepository;
 
 @Service
-public class scheduleService {
+public class ScheduleService {
 
-	private final lessonRepository lessonRepository;
-	private final appRepository appRepository;
+	private final LessonRepository lessonRepository;
+	private final AppRepository appRepository;
 
-	public scheduleService(
-			lessonRepository lessonRepository,
-			appRepository appRepository) {
+	public ScheduleService(
+			LessonRepository lessonRepository,
+			AppRepository appRepository) {
 		
 				this.lessonRepository = lessonRepository;
 				this.appRepository = appRepository;
 		
 			}
-	public List<scheduleDto> getScheduleSlots(){
+	public List<ScheduleDto> getScheduleSlots(){
 		
-		List<lesson>slots = lessonRepository.findByDateGreaterThanEqualOrderByDateAscTimeAsc(
+		List<Lesson>slots = lessonRepository.findByDateGreaterThanEqualOrderByDateAscTimeAsc(
 				LocalDate.now());
 				
 		if(slots.isEmpty()) {
@@ -37,18 +37,18 @@ public class scheduleService {
 		}
 		
 		List<Long>slotIds = slots.stream()
-				.map(lesson::getId)
+				.map(Lesson::getId)
 				.collect(Collectors.toList());
 		
-		List<app> apps =
+		List<App> apps =
 				appRepository.findBySlotIdIn(slotIds);
 		
 		Set<Long>fullSlotIds = apps.stream()
-				.map(app::getSlotId)
+				.map(App::getSlotId)
 				.collect(Collectors.toSet());
 		
 		return slots.stream()
-				.map(slot -> new scheduleDto(
+				.map(slot -> new ScheduleDto(
 						slot.getId(),
 						slot.getDate(),
 						slot.getTime(),

@@ -12,7 +12,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "lesson_slots")
-public class lesson {
+public class Lesson {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -30,7 +30,7 @@ public class lesson {
 	@Column(nullable = false, length = 50)
 	private String course;
 	
-	public lesson() {}
+	public Lesson() {}
 
    
 	//getter/setter

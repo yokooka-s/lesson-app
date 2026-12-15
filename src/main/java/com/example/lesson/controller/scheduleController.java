@@ -4,18 +4,18 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
-import com.example.lesson.service.scheduleService;
+import com.example.lesson.service.ScheduleService;
 
 @Controller
-public class scheduleController {
+public class ScheduleController {
 
 	
 	
     
     //レッスン枠一覧
-    private final scheduleService scheduleService;
+    private final ScheduleService scheduleService;
     
-    public scheduleController(scheduleService scheduleService) {
+    public ScheduleController(ScheduleService scheduleService) {
     	this.scheduleService = scheduleService;
     }
     

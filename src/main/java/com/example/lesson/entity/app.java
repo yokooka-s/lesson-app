@@ -12,7 +12,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "applications")
-public class app {
+public class App {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -33,7 +33,7 @@ public class app {
 	@Column(nullable = false)
 	private LocalDateTime created;
 	
-	public app() {}
+	public App() {}
 
     @PrePersist
     public void onCreate() {
