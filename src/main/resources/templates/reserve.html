@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<title>音楽教室申込サイト</title>
-<!--	    <link rel="stylesheet" th:href="@{/css/keijiban.css}">-->
+<link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 	<header>
@@ -54,10 +54,9 @@
 				<p th:if="${#fields.hasErrors('note')}" th:errors="*{note}" class="error"></p>
 			</div>
 			
-			<div class="buttons">
-				<a th:href="@{/schedule}" class="back">戻る</a>
-				<button type="submit">確認する</button>
-			</div>
+				<a th:href="@{/schedule}" class="button">戻る</a>
+				<button type="submit" class="button">確認する</button>
+			
 		</form>
 	</main>
 	

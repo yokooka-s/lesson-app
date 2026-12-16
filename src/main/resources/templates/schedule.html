@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<title>音楽教室申込サイト</title>
-<!--	    <link rel="stylesheet" th:href="@{/css/keijiban.css}">-->
+<link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
 	<header>
@@ -28,7 +28,7 @@
 					<span th:if="${slot.full}" class="full">満席</span>
 					<form th:if="${!slot.full}" th:action="@{/reserve}" method="get">
 						<input type="hidden" name="slotId" th:value="${slot.id}">
-						<button type="submit">申込</button>
+						<button type="submit" class="button">申込</button>
 					</form>
 				</td>
 			</tr>
@@ -37,7 +37,7 @@
 			</tr>
 		</table>
 		
-		<a th:href="@{/}" class="back">戻る</a>
+		<a th:href="@{/}" class="button">戻る</a>
 	</main>
 
 	<footer>
