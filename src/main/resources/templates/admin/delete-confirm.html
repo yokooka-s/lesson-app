@@ -36,7 +36,7 @@
 		<span th:text="${apps.note}"></span>
 	</p>
 	<form th:action="@{/admin/delete-complete}" method="post">
-		<input type="hidden" name="applicationId" th:value="${application.id}">
+		<input type="hidden" name="applicationId" th:value="${apps.id}">
 		<button type="submit" class="button">削除する</button>
 	</form>
 	

@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.example.lesson.dto.AdminDto;
 import com.example.lesson.entity.App;
@@ -88,6 +89,12 @@ public class AdminService {
 				);
 		
 				
+	}
+	
+	//削除処理
+	@Transactional
+	public void deleteApplication(long applicationId) {
+		appRepository.deleteById(applicationId);
 	}
 	
 
