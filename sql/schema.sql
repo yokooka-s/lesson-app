@@ -5,7 +5,8 @@ CREATE TABLE lesson_slots (
   id INT AUTO_INCREMENT PRIMARY KEY,
   date DATE NOT NULL,
   time TIME NOT NULL,
-  teacher VARCHAR(50) NOT NULL
+  teacher VARCHAR(50) NOT NULL,
+  course VARCHAR(50) NOT NULL
   );
 
 CREATE TABLE applications (
@@ -13,7 +14,6 @@ CREATE TABLE applications (
   slot_id INT NOT NULL,
   name VARCHAR(50) NOT NULL,
   email VARCHAR(100) NOT NULL,
-  course VARCHAR(50) NOT NULL,
-  note VARCHAR(1000),
+  note VARCHAR(500),
   created DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
   );

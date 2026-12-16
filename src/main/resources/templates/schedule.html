@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>音楽教室申込サイト</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+	<header>
+		<h1><a th:href="@{/}"> 音楽教室申込サイト</a></h1>
+	</header>
+	<main>
+		<h2>レッスン枠一覧</h2>
+		<table>
+			<tr>
+				<th>日付</th>
+				<th>時間</th>
+				<th>講師</th>
+				<th>コース</th>
+				<th>空き状況</th>
+			</tr>
+			<tr th:each="slot:${slots}">
+				<td th:text="${#temporals.format(slot.date,'yyyy/MM/dd')}"></td>
+				<td th:text="${#temporals.format(slot.time,'HH:mm')}"></td>
+				<td th:text="${slot.teacher}"></td>
+				<td th:text="${slot.course}"></td>
+				<td>
+					<span th:if="${slot.full}" class="full">満席</span>
+					<form th:if="${!slot.full}" th:action="@{/reserve}" method="get">
+						<input type="hidden" name="slotId" th:value="${slot.id}">
+						<button type="submit" class="button">申込</button>
+					</form>
+				</td>
+			</tr>
+			<tr th:if="${#lists.isEmpty(slots)}">
+				<td colspan="5" class="empty-message">現在、申し込み可能なレッスン枠がありません。</td>
+			</tr>
+		</table>
+		
+		<a th:href="@{/}" class="button">戻る</a>
+	</main>
+
+	<footer>
+		<p>音楽教室のサイト制作練習</p>
+	</footer>
+</div>
+</body>
+</html>
