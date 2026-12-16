@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>申込一覧</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+	<header>
+		<h1><a th:href="@{/}"> 音楽教室申込サイト</a></h1>
+	</header>
+	<h1>申込一覧</h1>
+	<p th:if="${#lists.isEmpty(applications)}">
+		申込はありません
+	</p>
+	
+	<table th:unless="${#lists.isEmpty(applications)}">
+		<thread>
+			<tr>
+				<th>申込ID</th>
+				<th>レッスン日</th>
+				<th>開始時間</th>
+				<th>講師</th>
+				<th>コース</th>
+				<th>名前</th>
+				<th>メールアドレス</th>
+				<th>備考</th>
+				<th>操作</th>
+			</tr>
+		</thread>
+		<tbody>
+			<tr th:each="app:${applications}">
+				<td th:text="${app.id}"></td>
+				<td th:text="${app.date}"></td>
+				<td th:text="${app.time}"></td>
+				<td th:text="${app.teacher}"></td>
+				<td th:text="${app.course}"></td>
+				<td th:text="${app.name}"></td>
+				<td th:text="${app.email}"></td>
+				<td th:text="${app.note}"></td>
+				<td>
+					<a th:href="@{/admin/delete-confirm(applicationId=${app.id})}" class="button">
+						削除
+					</a>
+				</td>
+			</tr>
+		</tbody>
+		
+	</table>
+	
+	
+	<footer>
+		<p>音楽教室のサイト制作練習</p>
+	</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>申込削除確認</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+	<header>
+		<h1><a th:href="@{/}"> 音楽教室申込サイト</a></h1>
+	</header>
+	<h1>申込削除確認</h1>
+	<p>以下の申込を削除します。よろしいですか？</p>
+	<p>申込ID:
+		<span th:text="${apps.id}"></span>
+	</p>
+	<p>レッスン日:
+		<span th:text="${apps.date}"></span>
+	</p>
+	<p>開始時刻:
+		<span th:text="${apps.time}"></span>
+	</p>
+	<p>講師:
+		<span th:text="${apps.teacher}"></span>
+	</p>
+	<p>コース:
+		<span th:text="${apps.course}"></span>
+	</p>
+	<p>名前:
+		<span th:text="${apps.name}"></span>
+	</p>
+	<p>メールアドレス:
+		<span th:text="${apps.email}"></span>
+	</p>
+	<p>備考:
+		<span th:text="${apps.note}"></span>
+	</p>
+	<form th:action="@{/admin/delete-complete}" method="post">
+		<input type="hidden" name="applicationId" th:value="${application.id}">
+		<button type="submit" class="button">削除する</button>
+	</form>
+	
+	<a th:href="@{/admin}" class="button">戻る</a>
+
+	
+	<footer>
+		<p>音楽教室のサイト制作練習</p>
+	</footer>
+</body>
+</html>
