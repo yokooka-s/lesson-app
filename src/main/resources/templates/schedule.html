@@ -21,7 +21,7 @@
 			</tr>
 			<tr th:each="slot:${slots}">
 				<td th:text="${#temporals.format(slot.date,'yyyy/MM/dd')}"></td>
-				<td th:text="${#temporals.format(slot.time,'HH:mm')}"></td>
+				<td th:text="${slot.timeRange}"></td>
 				<td th:text="${slot.teacher}"></td>
 				<td th:text="${slot.course}"></td>
 				<td>
