@@ -19,7 +19,7 @@
 			<tr>
 				<th>申込ID</th>
 				<th>レッスン日</th>
-				<th>開始時間</th>
+				<th>時間</th>
 				<th>講師</th>
 				<th>コース</th>
 				<th>名前</th>
@@ -32,7 +32,7 @@
 			<tr th:each="app:${applications}">
 				<td th:text="${app.id}"></td>
 				<td th:text="${app.date}"></td>
-				<td th:text="${app.time}"></td>
+				<td th:text="${app.timeRange}"></td>
 				<td th:text="${app.teacher}"></td>
 				<td th:text="${app.course}"></td>
 				<td th:text="${app.name}"></td>

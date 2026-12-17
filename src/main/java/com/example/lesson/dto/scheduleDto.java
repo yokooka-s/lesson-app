@@ -51,6 +51,10 @@ public class ScheduleDto {
 		public void setTime(LocalTime time) {
 			this.time = time;
 		}
+		
+		public String getTimeRange() {
+			return time.toString() + "～" +time.plusHours(2).toString();
+		}
 
 		public String getTeacher() {
 			return teacher;
