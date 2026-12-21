@@ -54,3 +54,6 @@ li{
 .button:hover{
 	background-color: #F0E6D2;
 }
+.error{
+	color: red;	
+	}
