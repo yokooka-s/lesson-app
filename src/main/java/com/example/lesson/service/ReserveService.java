@@ -3,6 +3,7 @@ package com.example.lesson.service;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.example.lesson.dto.CompleteDto;
 import com.example.lesson.dto.ReserveDto;
 import com.example.lesson.entity.App;
 import com.example.lesson.entity.Lesson;
@@ -60,9 +61,27 @@ public class ReserveService {
 		return savedApp.getId();
 	}
 	
-	public App getApplication(Long applicationId) {
-		return appRepository.findById(applicationId).orElseGet(null);
+	//完了画面
+	
+	public CompleteDto getComplete(Long applicationId) {
+		App app = appRepository.findById(applicationId).orElse(null);
+		
+		if(app == null) {
+			return null;
+		}
+		
+		ReserveDto slot = getReserveSlot(app.getSlotId());
+		
+		if(slot == null) {
+			return null;
+		}
+		
+		return new CompleteDto(
+				app.getName(),
+				app.getEmail(),
+				app.getNote(),
+				slot
+				);
+		
 	}
-	
-	
 }

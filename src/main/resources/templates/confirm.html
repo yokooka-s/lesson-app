@@ -40,9 +40,9 @@
 			<span th:text="${reserveForm.email}"></span>
 		</p>
 		<p>備考:
-			<span th:text="${reserveForm.note}"></span>
+			<span th:text="${#strings.isEmpty(reserveForm.note) ? 'なし' : reserveForm.note}"></span>
 		</p>
-		<form th:action="@{/reserve/back}" method="post" th:object="${reserveForm}">
+		<form th:action="@{/reserve}" method="post" th:object="${reserveForm}">
 			<input type="hidden" th:field="*{slotId}">
 			<input type="hidden" th:field="*{name}">
 			<input type="hidden" th:field="*{email}">

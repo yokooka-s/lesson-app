@@ -11,8 +11,8 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import com.example.lesson.dto.CompleteDto;
 import com.example.lesson.dto.ReserveDto;
-import com.example.lesson.entity.App;
 import com.example.lesson.form.ReserveForm;
 import com.example.lesson.service.ReserveService;
 
@@ -48,7 +48,7 @@ public class ReserveController {
 		binder.registerCustomEditor(String.class,
 				new StringTrimmerEditor(true));
 	}
-	@PostMapping("/reserve/back")
+	@PostMapping("/reserve/")
 	public String backToReserve(
 			@ModelAttribute("reserveForm") ReserveForm reserveForm,
 			Model model) {
@@ -104,18 +104,16 @@ public class ReserveController {
 	public String showComplete(
 			@RequestParam Long applicationId,
 			Model model) {
+
+
+		CompleteDto complete = reserveService.getComplete(applicationId);
 		
-		App app = reserveService.getApplication(applicationId);
-		
-		if(app == null) {
+		if(complete == null) {
 			return "redirect:/";
 		}
 		
-		ReserveDto slot =
-				reserveService.getReserveSlot(app.getSlotId());
-		
-		model.addAttribute("slot", slot);
-		model.addAttribute("app", app);
+		model.addAttribute("complete", complete);
+		model.addAttribute("slot", complete.getSlot());
 		
 		return "complete";
 		
