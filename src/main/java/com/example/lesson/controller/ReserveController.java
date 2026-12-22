@@ -48,7 +48,7 @@ public class ReserveController {
 		binder.registerCustomEditor(String.class,
 				new StringTrimmerEditor(true));
 	}
-	@PostMapping("/reserve/back")
+	@PostMapping("/reserve/")
 	public String backToReserve(
 			@ModelAttribute("reserveForm") ReserveForm reserveForm,
 			Model model) {

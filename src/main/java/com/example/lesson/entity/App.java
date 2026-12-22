@@ -18,7 +18,7 @@ public class App {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long id;
 	
-	@Column(nullable = false)
+	@Column(name = "slot_id",nullable = false)
 	private long slotId;
 	
 	@Column(nullable = false, length = 50)
@@ -27,7 +27,7 @@ public class App {
 	@Column(nullable = false, length = 100)
 	private String email;
 	
-	@Column(length = 1000)
+	@Column(length = 500)
 	private String note;
 	
 	@Column(nullable = false)
